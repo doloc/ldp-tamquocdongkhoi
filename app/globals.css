@@ -1,26 +1,30 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "1FTV VIP Race Sport";
+  src: url("/fonts/1FTV-VIP-RACE-SPORT.TTF") format("truetype");
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "1FTV VIP Lens Grotesk";
+  src: url("/fonts/1FTVVIPLENSGROTESK-EXTRABOLD.OTF") format("opentype");
+  font-display: swap;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(to bottom right, #1C9FF3, #41F0FD);
+  font-family: "1FTV VIP Race Sport", Arial, Helvetica, sans-serif;
+}
+
+.font-lens-grotesk {
+  font-family: "1FTV VIP Lens Grotesk", Arial, Helvetica, sans-serif;
+}
+
+.font-race-sport {
+  font-family: "1FTV VIP Race Sport", Arial, Helvetica, sans-serif;
 }

@@ -1,65 +1,74 @@
-import Image from "next/image";
+import CharacterDropdown from "./components/character-dropdown";
+import PaymentReward from "./components/payment-reward";
+import NavBar from "./components/nav-bar";
+import DailyRewardSection from "./components/daily-reward-section";
 
-export default function Home() {
+// ---------------------------------------------------------------------------
+// Mock API
+// ---------------------------------------------------------------------------
+async function getUserProgress(): Promise<{
+  depositedAmount: number; // VND
+  checkedInDays: number;   // số ngày đã điểm danh (1-indexed count)
+}> {
+  // Simulate network delay
+  await new Promise((r) => setTimeout(r, 0));
+  return {
+    depositedAmount: 350_000,
+    checkedInDays: 2,
+  };
+}
+// ---------------------------------------------------------------------------
+
+export default async function Home() {
+  const { checkedInDays } = await getUserProgress();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <section className="relative w-full aspect-[768/2296] md:aspect-[1920/2017] bg-cover bg-center bg-no-repeat overflow-hidden
+    bg-[url('/images/mb-bg.jpg')] md:bg-[url('/images/pc-bg.jpg')] flex flex-col items-center">
+      <NavBar />
+      <div className="relative w-full mt-[4%] text-xl md:text-5xl text-[#052686] flex flex-col items-center justify-center md:gap-2">
+        <p>Tích luỹ nạp webshop</p>
+        <p>Khai mở 12 cấp quà hấp dẫn</p>
+        <p className="font-lens-grotesk text-[2.4vw] md:text-2xl">Chinh phục 12 mốc thưởng tích luỹ nạp - Điểm danh mỗi ngày nhận quà liền tay!</p>
+        <div className="rabsolute -bottom-[42%] w-full flex flex-col items-center gap-1 md:flex-row md:justify-center">
+          <div className="w-[54.04%] md:w-[25.26%] aspect-[485/52] bg-cover bg-center bg-no-repeat overflow-hidden bg-[url('/images/fr-payment.png')] flex items-center justify-center text-white text-[2vw] md:text-sm md:order-2">
+            Số tiền đã nạp:
+            <span className="font-bold text-[#FEFC01] text-[2vw] md:text-sm">&nbsp;XXX&nbsp;</span>VNĐ
+          </div>
+          <div className="w-[28.78%] md:w-[13.33%] aspect-[265/52] md:order-1">
+            <CharacterDropdown />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>      
+      <div className="-mt-[4%] md:-mt-[1%] ml-[21%] md:ml-[2%] w-[87.375%] md:w-[69.375%] aspect-[1332/1015] bg-cover bg-center bg-no-repeat overflow-hidden
+      bg-[url('/images/frame.png')] flex justify-center items-center">
+        <div className="grid grid-cols-4 grid-rows-3 gap-x-[1.5%] gap-y-[6%] w-[86%] mt-[1%] -ml-[5%]">
+          {[
+            { title: "100K",  isReceived: true },
+            { title: "250K",  isReceived: true },
+            { title: "500K",  isReceived: false },
+            { title: "1M",    isReceived: false },
+            { title: "1M5",   isReceived: false },
+            { title: "2M",    isReceived: false },
+            { title: "5M",    isReceived: false },
+            { title: "8M",    isReceived: false },
+            { title: "12M",   isReceived: false },
+            { title: "16M",   isReceived: false },
+            { title: "20M",   isReceived: false },
+            { title: "30M",   isReceived: false },
+          ].map(({ title, isReceived }) => (
+            <PaymentReward key={title} title={title} isReceived={isReceived} />
+          ))}
         </div>
-      </main>
-    </div>
+      </div>
+
+      <div className="mt-[4%] text-xl md:text-5xl text-[#052686] flex flex-col items-center justify-center md:gap-2">
+        <p>Nạp hàng ngày</p>
+        <p>Nhận thưởng lớn</p>
+        <p className="font-lens-grotesk text-[2.1vw] md:text-2xl">Nạp <span className="text-[#FF0200]">100.000 VNĐ</span> mỗi ngày để mở khoá phần thưởng mới</p>
+      </div>
+
+      <DailyRewardSection initialCheckedInDays={checkedInDays} />
+    </section>
   );
 }
